@@ -9,6 +9,7 @@ mod mixer;
 mod node;
 mod recorder;
 mod resampler;
+mod utils;
 
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 use cpal::traits::HostTrait;

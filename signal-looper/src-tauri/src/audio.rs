@@ -1,3 +1,4 @@
+use crate::utils::get_default_output_device;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample, SampleFormat, SizedSample, Stream, StreamConfig};
 use std::error::Error;
@@ -81,10 +82,7 @@ pub fn record(path: &Path, seconds: f32) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-pub fn play(
-    path: &Path,
-    volume: Arc<AtomicU32>, // NEW: shared volume state
-) -> Result<(), Box<dyn Error>> {
+pub fn play(path: &Path, volume: Arc<AtomicU32>) -> Result<(), Box<dyn Error>> {
     // Load samples from .wav file
     let mut reader = hound::WavReader::open(path)
         .map_err(|err| format!("unable to open {}: {err}", path.display()))?;
@@ -96,9 +94,7 @@ pub fn play(
     let duration = samples.len() as f32 / in_rate as f32;
 
     // Initialize default audio backend and set output device
-    let device = cpal::default_host()
-        .default_output_device()
-        .expect("no output device found");
+    let device = get_default_output_device()?;
     println!("output device: {}", device.description()?);
 
     let supported = device.default_output_config()?;
@@ -121,7 +117,6 @@ pub fn play(
     let stream = device.build_output_stream(
         config,
         move |data: &mut [f32], _: &cpal::OutputCallbackInfo| {
-            // NEW: Read the current volume atomically
             let gain = f32::from_bits(volume.load(Ordering::Relaxed));
 
             for frame in data.chunks_mut(channels) {
