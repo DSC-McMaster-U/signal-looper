@@ -1,0 +1,171 @@
+.trackArea {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  color: var(--text);
+  background: var(--mantle);
+}
+
+.trackHeader {
+  display: grid;
+  grid-template-columns: minmax(12rem, 30%) minmax(8rem, 1fr) 2.5rem;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--surface2);
+  background: var(--crust);
+}
+
+.notice {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: var(--yellow);
+  background: rgb(249 226 175 / 0.08);
+  font-size: 0.8rem;
+}
+
+.notice code {
+  color: var(--text);
+}
+
+.addButton {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--text);
+  border-radius: 0.65rem;
+  color: var(--text);
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.addButton:hover:not(:disabled) {
+  border-color: var(--sapphire);
+  color: var(--sapphire);
+  background: var(--surface0);
+}
+
+.addButton:focus-visible,
+.removeButton:focus-visible {
+  outline: 2px solid var(--sapphire);
+  outline-offset: 2px;
+}
+
+.addButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  color: var(--subtext0);
+  font-size: 0.875rem;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: var(--red);
+  background: rgb(243 139 168 / 0.08);
+  overflow-wrap: anywhere;
+}
+
+.trackItems {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: minmax(12rem, 30%) minmax(8rem, 1fr) 2.5rem;
+  min-height: 6.5rem;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface0);
+}
+
+.trackInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+}
+
+.trackName {
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metadata {
+  color: var(--subtext0);
+  font-size: 0.75rem;
+}
+
+.timeline {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  margin: 0.5rem 0;
+  padding: 0 0.75rem;
+  border-radius: 0.35rem;
+  color: var(--text);
+  background: #453956;
+  font-size: 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.timeline span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.removeButton {
+  align-self: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  color: var(--subtext0);
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.4rem;
+}
+
+.removeButton:hover {
+  color: var(--red);
+}
+
+@media (max-width: 600px) {
+  .trackHeader {
+    grid-template-columns: minmax(8rem, 40%) minmax(5rem, 1fr) 2rem;
+    gap: 0.25rem;
+  }
+
+  .track {
+    grid-template-columns: minmax(8rem, 40%) minmax(5rem, 1fr) 2rem;
+    gap: 0.25rem;
+  }
+
+  .timeline {
+    padding: 0 0.5rem;
+    font-size: 0.65rem;
+  }
+}
