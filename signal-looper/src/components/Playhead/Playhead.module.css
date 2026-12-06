@@ -1,0 +1,27 @@
+.playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    color: var(--text);
+    pointer-events: none;
+}
+
+/* "Handle" */
+.handle {
+    position: absolute;
+    top: 0;
+    left: -5px;
+    display: block;
+}
+
+/* "Line" */
+.line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: currentColor;
+}

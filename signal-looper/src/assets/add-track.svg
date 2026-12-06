@@ -1,0 +1,7 @@
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_118_88" fill="white">
+<path d="M0 8C0 3.58172 3.58172 0 8 0H26C30.4183 0 34 3.58172 34 8V26C34 30.4183 30.4183 34 26 34H8C3.58172 34 0 30.4183 0 26V8Z"/>
+</mask>
+<path d="M8 34H26C30.4183 34 34 30.4183 34 26V8C34 3.58172 30.4183 0 26 0H8C3.58172 0 0 3.58172 0 8V26C0 30.4183 3.58172 34 8 34Z" stroke-width="2" stroke="#CDD6F4" mask="url(#stroke0_118_88)"/>
+<path d="M16 18H10V16H16V10H18V16H24V18H18V24H16V18Z" fill="#CDD6F4"/>
+</svg>

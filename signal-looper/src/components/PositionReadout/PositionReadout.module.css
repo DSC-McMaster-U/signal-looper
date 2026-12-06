@@ -1,0 +1,28 @@
+.readout {
+    display: flex;
+    flex-shrink: 0;
+    align-items: baseline;
+    gap: 8px;
+}
+
+/* "Bar Group" / "Beat Group" */
+.group {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+}
+
+.number {
+    min-width: 1ch;
+    color: var(--text);
+    font-size: 20px;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    line-height: normal;
+    text-align: right;
+}
+
+.label {
+    color: var(--subtext0);
+    font-size: 10px;
+    line-height: normal;
+}

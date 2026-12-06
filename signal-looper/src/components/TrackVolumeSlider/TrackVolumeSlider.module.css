@@ -1,0 +1,34 @@
+/* Reset the template's global input styles, then draw the Figma slider */
+.slider {
+    width: 200px;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.slider:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+}
+
+/* "Fill Bar" + "Empty Bar" */
+.slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--mauve) var(--fill), var(--surface1) var(--fill));
+}
+
+/* "Thumb" */
+.slider::-webkit-slider-thumb {
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--text);
+    appearance: none;
+}

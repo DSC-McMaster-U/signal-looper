@@ -1,0 +1,51 @@
+.ruler {
+    display: flex;
+    flex: 1 0 0;
+    min-width: 1px;
+    height: 100%;
+    overflow: clip;
+    background: var(--crust);
+}
+
+/* "Bar Ruler": one bar, all bars share the width equally */
+.barRuler {
+    display: flex;
+    flex: 1 0 0;
+    min-width: 1px;
+}
+
+/* "Bar" / "Beat": equal slots inside a bar */
+.slot {
+    position: relative;
+    flex: 1 0 0;
+    height: 50px;
+    overflow: clip;
+}
+
+.barTick,
+.beatTick {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--text);
+}
+
+.barTick {
+    height: 24px;
+}
+
+.beatTick {
+    height: 10px;
+}
+
+.barNumber {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    color: var(--text);
+    font-size: 12px;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    line-height: normal;
+    white-space: nowrap;
+}
