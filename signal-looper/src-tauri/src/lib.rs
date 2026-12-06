@@ -255,6 +255,19 @@ fn remove_imported_audio(
     library.remove(&id)
 }
 
+/// Return a waveform overview of an imported file: `buckets` loudness values
+/// (0.0 to 1.0), one per slice of the audio. The track view draws one line per value.
+#[tauri::command]
+fn get_waveform_peaks(
+    id: String,
+    buckets: usize,
+    library: tauri::State<'_, audio_library::AudioLibrary>,
+) -> Result<Vec<f32>, String> {
+    // Cap the request so a bad value can't allocate a huge response.
+    let buckets = buckets.min(10_000);
+    Ok(library.get_buffer(&id)?.peaks(buckets))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -287,6 +300,7 @@ pub fn run() {
             list_imported_audio,
             get_imported_audio,
             remove_imported_audio,
+            get_waveform_peaks,
             set_master_volume
         ])
         .run(tauri::generate_context!())

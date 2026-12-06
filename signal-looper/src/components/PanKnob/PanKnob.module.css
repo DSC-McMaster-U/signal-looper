@@ -1,0 +1,50 @@
+.panKnob {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    width: 36px;
+    height: 44px;
+}
+
+/* "Knob" */
+.dial {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--text);
+    cursor: ns-resize;
+    touch-action: none;
+}
+
+.dial:focus-visible {
+    outline: 2px solid var(--mauve);
+    outline-offset: 2px;
+}
+
+/* "Indicator": rotates around the knob's center */
+.indicator {
+    position: absolute;
+    top: 0;
+    left: 12px;
+    width: 4px;
+    height: 12px;
+    border: 1px solid var(--surface0);
+    border-radius: 2px;
+    background: var(--mauve);
+    transform-origin: 2px 14px;
+    box-sizing: content-box;
+    margin-left: -1px;
+    margin-top: -1px;
+}
+
+.labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1px;
+    color: var(--subtext0);
+    font-size: 11px;
+    line-height: normal;
+}

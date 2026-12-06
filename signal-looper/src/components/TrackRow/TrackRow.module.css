@@ -1,0 +1,100 @@
+.trackRow {
+    display: flex;
+    flex-shrink: 0;
+    gap: 5px;
+    width: 100%;
+    height: 120px;
+}
+
+/* "Track Header" */
+.header {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    padding: 12px;
+    background: var(--surface0);
+}
+
+.name {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 16px;
+    line-height: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* "Controls" */
+.controls {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* "Waveform Lane" */
+.lane {
+    position: relative;
+    flex: 1 0 0;
+    min-width: 1px;
+    overflow: hidden;
+    background: var(--base);
+}
+
+/* "Grid" */
+.grid {
+    position: absolute;
+    inset: 0;
+    display: flex;
+}
+
+/* Shown on an empty lane: click to import a .wav */
+.emptyLane,
+.emptyLane:hover,
+.emptyLane:active {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.emptyLane:hover,
+.emptyLane:focus-visible,
+.emptyLane:disabled {
+    background: rgb(203 166 247 / 0.06);
+    color: var(--subtext0);
+}
+
+.emptyLane:focus-visible {
+    outline: 2px solid var(--mauve);
+    outline-offset: -2px;
+}
+
+/* "Grid Bar" */
+.gridBar {
+    display: flex;
+    flex: 1 0 0;
+    min-width: 1px;
+}
+
+/* "Grid Bar Beat" / "Grid Beat": 1px line on the left edge of each beat */
+.gridBarBeat,
+.gridBeat {
+    flex: 1 0 0;
+    border-left: 1px solid var(--surface0);
+}
+
+.gridBarBeat {
+    border-left-color: var(--surface1);
+}

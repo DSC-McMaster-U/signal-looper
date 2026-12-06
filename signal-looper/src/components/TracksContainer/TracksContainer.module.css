@@ -1,0 +1,31 @@
+.tracksContainer {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    background: var(--mantle);
+}
+
+/* "Track List": rows stack with a 1px gap, scrolls when there are many tracks */
+.trackList {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 0;
+    padding-top: 1px;
+    overflow-y: auto;
+}
+
+/* Area the playhead moves across: starts 5px above the bottom of the ruler
+   (Figma: y=45 of the 50px ruler row) and spans the ruler's width */
+.playheadArea {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    bottom: 0;
+    left: 305px;
+    pointer-events: none;
+}
