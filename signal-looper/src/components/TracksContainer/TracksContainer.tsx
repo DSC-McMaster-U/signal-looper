@@ -4,6 +4,7 @@ import styles from "./TracksContainer.module.css";
 import RulerRow from "../RulerRow/RulerRow";
 import TrackRow, { type Track } from "../TrackRow/TrackRow";
 import Playhead from "../Playhead/Playhead";
+import TrackDetailDrawer from "../TrackDetailDrawer/TrackDetailDrawer";
 import { useTransport } from "../../state/TransportContext";
 
 /** Matches ImportedAudio in src-tauri/src/audio_library.rs */
@@ -29,6 +30,8 @@ export default function TracksContainer() {
     const { bars, beatsPerBar, loopSeconds } = useTransport();
     const [tracks, setTracks] = useState<Track[]>([newTrack(1)]);
     const nextNumber = useRef(2);
+    const [openTrackId, setOpenTrackId] = useState<string | null>(null);
+    const openTrack = tracks.find((track) => track.id === openTrackId && track.audio);
 
     const patchTrack = (id: string, patch: Partial<Track>) =>
         setTracks((ts) => ts.map((t) => (t.id === id ? { ...t, ...patch } : t)));
@@ -59,7 +62,8 @@ export default function TracksContainer() {
 
     const removeAudio = async (track: Track) => {
         if (!track.audio) return;
-        patchTrack(track.id, { audio: undefined });
+        patchTrack(track.id, { audio: undefined, trimStart: undefined, trimEnd: undefined, appliedTrim: undefined });
+        setOpenTrackId((id) => id === track.id ? null : id);
         try {
             await invoke("remove_imported_audio", { id: track.audio.id });
         } catch (e) {
@@ -71,7 +75,7 @@ export default function TracksContainer() {
         <section className={styles.tracksContainer} aria-label="Tracks">
             <RulerRow bars={bars} beatsPerBar={beatsPerBar} onAddTrack={addTrack} />
             {/* "Track List" */}
-            <div className={styles.trackList}>
+            <div className={`${styles.trackList} ${openTrack ? styles.trackListWithDrawer : ""}`}>
                 {tracks.map((track) => (
                     <TrackRow
                         key={track.id}
@@ -82,6 +86,7 @@ export default function TracksContainer() {
                         onChange={updateTrack}
                         onImport={importAudio}
                         onRemoveAudio={removeAudio}
+                        onOpenTrack={(track) => setOpenTrackId(track.id)}
                     />
                 ))}
             </div>
@@ -89,6 +94,7 @@ export default function TracksContainer() {
             <div className={styles.playheadArea}>
                 <Playhead />
             </div>
+            {openTrack && <TrackDetailDrawer key={openTrack.audio?.id} track={openTrack} onChange={updateTrack} onClose={() => setOpenTrackId(null)} />}
         </section>
     );
 }

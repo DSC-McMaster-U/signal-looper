@@ -22,7 +22,7 @@ impl AudioEngine {
         .expect("couldn't load config"); 
       let channels = config.channels() as usize; 
       
-      let mut mixer = Mixer::new(); 
+      let mut mixer = Mixer::new(config.sample_rate());
 
       let stream = device
         .build_output_stream(
@@ -42,6 +42,14 @@ impl AudioEngine {
     });
 
     Self { tx }
+  }
+
+  pub fn preview(&self, preview: crate::node::Preview) -> Result<(), String> {
+    self.tx.send(AudioCommand::Preview(preview)).map_err(|_| "Audio output unavailable".into())
+  }
+
+  pub fn stop_preview(&self) {
+    let _ = self.tx.send(AudioCommand::StopPreview);
   }
 
   pub fn play(&self, buffer: AudioBuffer) {
