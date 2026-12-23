@@ -5,7 +5,13 @@
     flex-direction: column;
     width: 100%;
     min-height: 0;
+    overflow: hidden;
     background: var(--mantle);
+}
+
+/* The editor is a temporary overlay, not a second scrolling page. */
+.trackListWithDrawer {
+    overflow-y: hidden;
 }
 
 /* "Track List": rows stack with a 1px gap, scrolls when there are many tracks */
@@ -29,3 +35,4 @@
     left: 305px;
     pointer-events: none;
 }
+

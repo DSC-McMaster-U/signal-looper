@@ -268,6 +268,20 @@ fn get_waveform_peaks(
     Ok(library.get_buffer(&id)?.peaks(buckets))
 }
 
+#[tauri::command]
+fn preview_region(
+    id: String, start: f64, end: f64, gain: f32,
+    library: State<'_, audio_library::AudioLibrary>,
+    engine: State<'_, AudioEngine>, volume: State<'_, PlaybackVolume>,
+) -> Result<(), String> {
+    engine.preview(node::Preview::new(library.get_buffer(&id)?, start, end, volume.0.clone(), gain)?)
+}
+
+#[tauri::command]
+fn stop_preview(engine: State<'_, AudioEngine>) {
+    engine.stop_preview();
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -301,6 +315,8 @@ pub fn run() {
             get_imported_audio,
             remove_imported_audio,
             get_waveform_peaks,
+            preview_region,
+            stop_preview,
             set_master_volume
         ])
         .run(tauri::generate_context!())

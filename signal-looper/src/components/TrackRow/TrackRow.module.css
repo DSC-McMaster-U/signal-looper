@@ -18,12 +18,32 @@
 }
 
 .name {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     overflow: hidden;
     color: var(--text);
+    font-family: inherit;
     font-size: 16px;
+    font-weight: inherit;
     line-height: normal;
+    text-align: left;
     text-overflow: ellipsis;
     white-space: nowrap;
+    cursor: pointer;
+}
+
+.name svg { vertical-align: middle; margin-right: 7px; color: var(--mauve); }
+.name:disabled { cursor: default; }
+.name:disabled svg { color: var(--subtext0); }
+.name:enabled:hover,
+.name:focus-visible {
+    color: var(--mauve);
+    outline: none;
 }
 
 /* "Controls" */
